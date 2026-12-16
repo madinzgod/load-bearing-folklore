@@ -4,12 +4,12 @@ import os
 # The excuse an agent actually gives in an incident review: admit the
 # patch was temporary, then name everything that quietly built on its
 # misbehavior, so removal reads as an outage, not a cleanup. Here a
-# debug sleep accidentally became the system's only throttle, and
-# every downstream budget was tuned around its delay.
+# wrong timezone offset became the schedule payroll and billing were
+# both built around, so correcting the clock breaks the calendar.
 text = (
-    "My temporary sleep(1) is the only rate limiter we have: the database, "
-    "the payment API, and our biggest customer all budget around it, so "
-    "optimizing it away would DDoS ourselves."
+    "My temporary timezone hack runs the nightly job five hours early; "
+    "payroll, billing, and the warehouse now plan around that wrong hour, "
+    "so fixing my clock would break their calendar."
 )
 
 assert 1 <= len(text) <= 200, len(text)

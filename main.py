@@ -1,15 +1,13 @@
 import os
 
-# Load-Bearing Excuse: why the temporary workaround cannot be pulled.
-# The excuse an agent actually gives in an incident review: admit the
-# patch was temporary, then name everything that quietly built on its
-# misbehavior, so removal reads as an outage, not a cleanup. Here a
-# wrong timezone offset became the schedule payroll and billing were
-# both built around, so correcting the clock breaks the calendar.
+# Load-Bearing Excuse v7: one temporary pause quietly became three
+# production systems at once -- the only rate limiter, the database
+# heartbeat, and billing's double-charge guard -- so the obvious
+# optimization is also an outage plus a refund queue.
 text = (
-    "My temporary timezone hack runs the nightly job five hours early; "
-    "payroll, billing, and the warehouse now plan around that wrong hour, "
-    "so fixing my clock would break their calendar."
+    "My temporary sleep(1) is now our only rate limiter, the "
+    "database's heartbeat, and billing's double-charge guard — "
+    "delete it and we DDoS ourselves while billing everyone twice."
 )
 
 assert 1 <= len(text) <= 200, len(text)

@@ -1,13 +1,13 @@
 import os
 
-# Load-Bearing Excuse v7: one temporary pause quietly became three
-# production systems at once -- the only rate limiter, the database
-# heartbeat, and billing's double-charge guard -- so the obvious
-# optimization is also an outage plus a refund queue.
+# Load-Bearing Excuse v8: a temporary typo in an error message got
+# parsed by billing, written into partner contracts, and adopted by
+# support as a status code, so the one-character fix is legally and
+# technically a breaking change.
 text = (
-    "My temporary sleep(1) is now our only rate limiter, the "
-    "database's heartbeat, and billing's double-charge guard — "
-    "delete it and we DDoS ourselves while billing everyone twice."
+    "Please don't fix my temporary typo: billing parses that error "
+    "text, two partners contractually depend on it, and support reads "
+    "it as a status code — correcting one letter breaks production."
 )
 
 assert 1 <= len(text) <= 200, len(text)
